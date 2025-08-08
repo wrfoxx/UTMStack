@@ -239,5 +239,7 @@
 
     <include file="/config/liquibase/changelog/202507220001_add_interactive_console_menu_options.xml" relativeToChangelogFile="false"/>
 
+    <include file="/config/liquibase/changelog/20250807001_update_groups_source_menu_by_tenant.xml" relativeToChangelogFile="false"/>
+
 
 </databaseChangeLog>
