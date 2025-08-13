@@ -14,6 +14,7 @@ import org.springframework.data.repository.query.Param;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface UtmCollectorRepository extends JpaRepository<UtmCollector, Long>, JpaSpecificationExecutor<UtmCollector> {
 
@@ -31,5 +32,5 @@ public interface UtmCollectorRepository extends JpaRepository<UtmCollector, Long
     void updateGroup(@Param("collectorsIds") List<Long> collectorsIds,
                      @Param("assetGroupId") Long assetGroupId);
 
-    Optional<List<UtmCollector>> findAllByGroupId(Long groupId);
+    Optional<List<UtmCollector>> findAllByGroupId(UUID groupId);
 }

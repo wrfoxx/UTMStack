@@ -14,6 +14,7 @@ import javax.persistence.QueryHint;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 
 /**
@@ -92,7 +93,7 @@ public interface UtmNetworkScanRepository extends JpaRepository<UtmNetworkScan, 
 
     Optional<List<UtmNetworkScan>> findAllByServerNameAndRegisteredMode(String serverName, AssetRegisteredMode registeredMode);
 
-    Optional<List<UtmNetworkScan>> findAllByGroupId(Long groupId);
+    Optional<List<UtmNetworkScan>> findAllByGroupId(UUID groupId);
 
     Optional<List<UtmNetworkScan>> findAllByRegisteredModeIsNot(AssetRegisteredMode registeredMode);
 

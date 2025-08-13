@@ -243,5 +243,7 @@
 
     <include file="/config/liquibase/changelog/20250807001_update_groups_source_menu_by_tenant.xml" relativeToChangelogFile="false"/>
 
+    <include file="/config/liquibase/changelog/20250813001_asset_group_uuid_refactor.xml" relativeToChangelogFile="false"/>
+
 
 </databaseChangeLog>

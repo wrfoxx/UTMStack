@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+
+    <changeSet id="20250813001" author="Manuel">
+        <sql dbms="postgresql" splitStatements="true" stripComments="true">
+
+            CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+            ALTER TABLE utm_asset_group
+                ADD COLUMN uuid UUID DEFAULT gen_random_uuid();
+
+            ALTER TABLE utm_network_scan
+                ADD COLUMN group_uuid UUID;
+
+            UPDATE utm_network_scan
+            SET group_uuid = (
+                SELECT uuid FROM utm_asset_group WHERE utm_asset_group.id = utm_network_scan.group_id
+            );
+
+            ALTER TABLE utm_network_scan DROP CONSTRAINT fk_group_id;
+            ALTER TABLE utm_network_scan DROP COLUMN group_id;
+
+            ALTER TABLE utm_network_scan
+                RENAME COLUMN group_uuid TO group_id;
+
+            ALTER TABLE utm_collectors
+                ADD COLUMN group_uuid UUID;
+
+            UPDATE utm_collectors
+            SET group_uuid = (
+                SELECT uuid FROM utm_asset_group WHERE utm_asset_group.id = utm_collectors.group_id
+            );
+
+            ALTER TABLE utm_collectors DROP COLUMN group_id;
+
+            ALTER TABLE utm_collectors
+                RENAME COLUMN group_uuid TO group_id;
+
+            ALTER TABLE utm_asset_group DROP CONSTRAINT pk_utm_asset_group;
+            ALTER TABLE utm_asset_group DROP COLUMN id;
+            ALTER TABLE utm_asset_group RENAME COLUMN uuid TO id;
+            ALTER TABLE utm_asset_group ADD PRIMARY KEY (id);
+
+            ALTER TABLE utm_network_scan
+                ADD CONSTRAINT fk_group_id FOREIGN KEY (group_id)
+                    REFERENCES utm_asset_group(id)
+                    ON DELETE SET NULL;
+
+            ALTER TABLE utm_collectors
+                ADD CONSTRAINT fk_collector_group FOREIGN KEY (group_id)
+                    REFERENCES utm_asset_group(id)
+                    ON DELETE SET NULL;
+
+        </sql>
+    </changeSet>
+</databaseChangeLog>

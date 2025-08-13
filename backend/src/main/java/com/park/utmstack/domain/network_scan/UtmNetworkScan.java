@@ -23,6 +23,7 @@ import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * A UtmNetworkScan.
@@ -113,7 +114,7 @@ public class UtmNetworkScan implements Serializable {
     private String serverName;
 
     @Column(name = "group_id")
-    private Long groupId;
+    private UUID groupId;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "registered_mode")
