@@ -87,8 +87,11 @@ export class ActionBuilderComponent implements OnInit, OnDestroy {
   }
 
   onChangeExclude($event: any) {
-    const hostnames = $event.map(value => value.assetName);
-    this.group.get('excludedAgents').setValue(hostnames);
+    const agentType = this.group.get('agentType').value;
+    if (!agentType) {
+      const hostnames = $event.map((value: { assetName: any; }) => value.assetName);
+      this.group.get('excludedAgents').setValue(hostnames);
+    }
   }
 
   fetchAgents(platform: string) {
@@ -119,8 +122,14 @@ export class ActionBuilderComponent implements OnInit, OnDestroy {
     dialogRef.result.then(
       result => {
         if (result) {
+          if (action) {
+            this.removeAction(action);
+          }
           this.workflowActionsService.addActions({
-            ...result
+            ...action,
+            title: result.title,
+            description: result.description,
+            command: result.command,
           });
         }
       },
@@ -128,11 +137,6 @@ export class ActionBuilderComponent implements OnInit, OnDestroy {
         console.log('Modal cerrado por:', reason);
       }
     );
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
   }
 
   removeAction(action: any) {
@@ -148,5 +152,10 @@ export class ActionBuilderComponent implements OnInit, OnDestroy {
       ...action,
       conditional: $event
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }
